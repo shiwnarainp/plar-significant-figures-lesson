@@ -46,6 +46,6 @@ In both cases, skip zeros until the first nonzero digit, then count.
 
 ## Printing a completed lesson
 
-The **Print lab report** button asks for the student's name, class/period and teacher. It prints a cover page (module checklist, mastery score by part, signature line) followed by every module with the student's answers. Choose **Save as PDF** to submit it online.
+The **PRINT** button asks for the student's name, class/period and teacher. It prints a cover page (module checklist, mastery score by part, signature line) followed by every module with the student's answers. Choose **Save as PDF** to submit it online.
 
 To publish for students: Settings → Pages → Deploy from a branch → main / (root).
