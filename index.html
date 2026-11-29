@@ -722,7 +722,7 @@ function p2w(){const st=S.p2,L=list2(),n=L[st.i],P=plarInfo(n),s=st.q[n],ok=s.ok
   else{good=+v===P.n;msg=good?`✓ Correct: ${n} has ${sfWord(P.n)}.`:'Count only the highlighted digits.';if(good)s.done=true}
   if(good)ok[k]=true;fb2[n]=[good,msg];save();rr()});
  $$('[data-pd]').forEach(b=>b.onclick=()=>{const i=+b.dataset.pd,c=P.ch[i];
-  if(!ok.first){s.fsel=i;if(i===P.fI){ok.first=true;fb2[n]=[true,`✓ ${c} is the first nonzero digit from the ${P.has?'left':'right'}. ${P.skip.length?'The zeros you passed are skipped.':'There were no zeros to skip.'}`]}
+  if(!ok.first){s.fsel=i;if(i===P.fI){ok.first=true;if(!s.sel.includes(i))s.sel.push(i);fb2[n]=[true,`✓ ${c} is the first nonzero digit from the ${P.has?'left':'right'}, so it is already highlighted. ${P.skip.length?'The zeros you passed are skipped. ':''}Now highlight the rest of the significant digits.`]}
    else fb2[n]=[false,c==='.'?'The decimal point is not a digit.':(c==='0'&&P.skip.includes(i))?(P.has?'That is a leading zero. Keep scanning from the left until you reach a nonzero digit.':'That is a trailing placeholder zero. Keep scanning from the right until you reach a nonzero digit.'):`Scanning from the ${P.has?'left':'right'}, which nonzero digit do you reach first?`];save();rr();return}
   const a=s.sel,j=a.indexOf(i);if(j>=0)a.splice(j,1);else a.push(i);delete fb2[n];save();rr()});
  const sc=$('#selChk');if(sc)sc.onclick=()=>{const m=plarSelFb(n,s.sel);if(m)fb2[n]=[false,m];else{ok.sel=true;fb2[n]=[true,'✓ Those are exactly the significant digits. Now count them.']}save();rr()};
