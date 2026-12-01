@@ -329,6 +329,7 @@ body.still .ad{transition:none}
 h3.subh{margin:18px 0 0}
 @media print{#printReport .ad.is-sig,#printReport .mini .s{background:#ddd!important;color:#000!important}}
 #printReport{display:none}
+.prblocked{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;max-width:min(560px,calc(100vw - 24px));background:var(--panel);border:2px solid #d97706;border-radius:12px;padding:12px 40px 12px 14px;box-shadow:0 12px 40px rgba(0,0,0,.35);font-size:.92rem}.prblocked .btn{position:absolute;top:6px;right:6px}@media print{.prblocked{display:none!important}}
 .prpanel{margin-top:14px;border:1px solid var(--accent);background:var(--panel);border-radius:var(--r);padding:14px 16px;display:grid;gap:10px}
 @media print{
  body.printing>*{display:none!important}
@@ -931,7 +932,7 @@ function prOpen(){const p=document.getElementById('prPanel'),i=prInfo();p.innerH
  document.getElementById('prClose').onclick=prCloseP;document.getElementById('prGo').onclick=prGo}
 function prCloseP(){const p=document.getElementById('prPanel');p.hidden=true;document.getElementById('printBtn').setAttribute('aria-expanded','false')}
 function prBuild(o){const snap=JSON.stringify(S),vis=visMods(),L=['','Beginning','Developing','Approaching','Proficient'][S.level]||'';
- const rows=vis.map(([k,t],i)=>`<tr><td>${k==='mx'?'Extension':'Module '+(i+1)}</td><td>${t}</td><td>${DONE[k]()?'✓ Complete':'Not yet'}</td></tr>`).join('');
+ const rows=vis.map(([k,t],i)=>`<tr><td>${typeof LBL!=='undefined'&&LBL[k]?LBL[k]:(k==='mx'?'Extension':'Module '+(i+1))}</td><td>${t}</td><td>${DONE[k]()?'✓ Complete':'Not yet'}</td></tr>`).join('');
  const done=vis.filter(([k])=>k!=='mx'&&DONE[k]()).length,core=vis.filter(([k])=>k!=='mx').length;
  let rep='';try{if(S.m6&&S.m6.sub&&typeof report==='function')rep=report()}catch(e){}
  let body='';if(o.all){if(typeof printBody==='function'){try{body=printBody()}catch(e){body='<p>(Could not print the diagrams.)</p>'}}
@@ -951,7 +952,9 @@ function prGo(){const name=document.getElementById('prName').value.trim(),period
  out.innerHTML=prBuild({name,period,teacher,all});show(S.view,true);
  const root=document.documentElement,prevTheme=root.getAttribute('data-theme');root.setAttribute('data-theme','light');document.body.classList.add('printing');
  const done=()=>{document.body.classList.remove('printing');if(prevTheme===null)root.removeAttribute('data-theme');else root.setAttribute('data-theme',prevTheme);window.removeEventListener('afterprint',done)};
- window.addEventListener('afterprint',done);prCloseP();setTimeout(()=>{try{window.print()}catch(e){}setTimeout(()=>{if(!window.matchMedia||!matchMedia('print').matches)done()},500)},60)}
+ window.addEventListener('afterprint',done);prCloseP();setTimeout(()=>{let opened=false;const bp=()=>{opened=true};window.addEventListener('beforeprint',bp);const t0=Date.now();let err=false;try{window.print()}catch(e){err=true}const el=Date.now()-t0;setTimeout(()=>{window.removeEventListener('beforeprint',bp);if(err||(!opened&&el<250)){done();prBlocked()}else if(!window.matchMedia||!matchMedia('print').matches)done()},500)},60)}
+window.PRINT_HOME='https://shiwnarainp.github.io/plar-significant-figures-lesson/';
+function prBlocked(){let n=document.getElementById('prBlocked');if(!n){n=document.createElement('div');n.id='prBlocked';n.setAttribute('role','alert');n.className='prblocked';document.body.appendChild(n)}const home=window.PRINT_HOME||'';n.innerHTML=`<b>Printing is blocked in this window.</b> This page is open inside a preview frame that doesn’t allow printing. ${home?`Open the lab on its website: <a href="${home}" target="_blank" rel="noopener">${home}</a>, then press <b>PRINT</b> again.`:'Open the lab from its website link (the one your teacher shared), then press <b>PRINT</b> again.'} Your work is saved in this browser.<button type="button" class="btn ghost sm" id="prBlockedX" aria-label="Close message">✕</button>`;n.hidden=false;document.getElementById('prBlockedX').onclick=()=>{n.hidden=true}}
 document.getElementById('printBtn').onclick=()=>{const p=document.getElementById('prPanel');if(p.hidden)prOpen();else prCloseP()};
 })();
 </script>
